@@ -1,0 +1,404 @@
+# category | Hebrew name | English name | cooking method = code, cooking method = code, ...
+# Codes: a plain number is the Israeli Ministry of Health database, u + number is USDA SR Legacy.
+# 3663c = the same tomato, but one unit is the smallest size (cherry).
+poultry|חזה עוף|Chicken breast|raw=8803, boiled=807, bakedoil=811, roasted=805, fried=826, dryfried=825
+poultry|פרגיות (ירך עוף ללא עור)|Pargiyot (skinless chicken thigh)|raw=883, boiled=880, roasted=8186, grilled=873, fried=886
+poultry|ירך עוף עם עור|Chicken thigh with skin|raw=881, boiled=878, roasted=876, grilled=871, fried=885
+poultry|שוק עוף ללא עור|Chicken drumstick, no skin|raw=857, boiled=856, grilled=851, fried=863
+poultry|שוק עוף עם עור|Chicken drumstick with skin|raw=860, boiled=855, roasted=853, grilled=850
+poultry|כרעיים עוף עם עור|Chicken leg quarter with skin|raw=u5075, boiled=839, roasted=837, breaded=u5077
+poultry|כנפיים עוף|Chicken wings|raw=897, boiled=895, roasted=893, grilled=891, breaded=9102
+poultry|עוף שלם עם עור|Whole chicken with skin|raw=796, roasted=787
+poultry|עוף טחון|Ground chicken|raw=u5332, dryfried=u5333
+poultry|שניצל עוף|Chicken schnitzel|baked=9755, breaded=818
+poultry|כבד עוף|Chicken liver|raw=1055, steamed=1053, fried=9109
+poultry|לבבות עוף|Chicken hearts|raw=800, boiled=u5026, fried=9111, dryfried=1074
+poultry|קורקבנים|Chicken gizzards|raw=905, boiled=1084
+poultry|חזה הודו|Turkey breast|raw=946, boiled=943, roasted=963
+poultry|הודו אדום (ירך הודו)|Dark turkey (thigh)|raw=986, boiled=1016, roasted=981
+poultry|שוק הודו|Turkey drumstick|raw=u5738, boiled=1012, roasted=u5739
+poultry|כנף הודו|Turkey wing|raw=1021, roasted=u5228
+poultry|גרון הודו|Turkey neck|raw=u5179, boiled=1017
+poultry|הודו טחון|Ground turkey|raw=u5305, dryfried=u5306
+poultry|שניצל הודו|Turkey schnitzel|breaded=955, dryfried=948
+poultry|ברווז עם עור|Duck with skin|raw=u5139, roasted=1038
+poultry|ברווז ללא עור|Duck, no skin|raw=u5141, roasted=1040
+meat|סינטה|Sirloin (sinta)|raw=605, grilled=u23630
+meat|אנטריקוט|Entrecote (rib eye)|raw=600, grilled=u23228
+meat|פילה בקר|Beef tenderloin|raw=u23343, grilled=u13440, baked=u23346
+meat|שייטל|Rump (sheitel)|raw=607, grilled=u23257, baked=u23239
+meat|פיקניה|Picanha|raw=u23282, grilled=u23279
+meat|צ'אך|Silverside (bottom round)|raw=u23594, baked=u13408, stewed=u13407
+meat|שפיץ צ'אך|Silverside tip|raw=608
+meat|אווזית|Knuckle (sirloin tip)|raw=u23651, baked=u13424
+meat|כף בקר (ירכה)|Topside (top round)|raw=u23324, grilled=u13959, baked=u23348, stewed=u13428
+meat|וייסבראטן|Eye of round|raw=u23330, grilled=u23381, baked=u13415
+meat|כתף בקר|Beef shoulder|raw=u23057, grilled=u23058, baked=u23514
+meat|פילה מדומה|Mock tender|raw=u23122, grilled=u13961, stewed=u23119
+meat|צוואר בקר|Beef neck / chuck|raw=u23102, stewed=u23116
+meat|חזה בקר (בריסקט)|Brisket|raw=u13904, stewed=u13369
+meat|שריר בקר (אוסובוקו)|Beef shank (osso buco)|raw=u13227, stewed=u13228
+meat|אסאדו (שפונדרה)|Short ribs (asado)|raw=u13147, stewed=u13148
+meat|פלאנק סטייק|Flank steak|raw=u13970, grilled=u13948
+meat|סקירט סטייק|Skirt steak|raw=u23217, grilled=u23214
+meat|סטייק בקר|Beef steak|raw=612, baked=609, fried=614
+meat|גולש בקר|Beef stew meat|raw=634, stewed=627
+meat|רוסטביף|Roast beef|raw=622, baked=625
+meat|בשר טחון רגיל|Ground beef, regular|raw=655, boiled=1478
+meat|בשר טחון 5% שומן|Ground beef, 5% fat|raw=u23557, grilled=u23558, baked=u23561, dryfried=u23560
+meat|בשר טחון 10% שומן|Ground beef, 10% fat|raw=u23562, grilled=u23563, baked=u23566, dryfried=u23565
+meat|בשר טחון 15% שומן|Ground beef, 15% fat|raw=u23567, grilled=u23568, baked=u23571, dryfried=u23570
+meat|בשר טחון 20% שומן|Ground beef, 20% fat|raw=u23572, grilled=u23573, baked=u23576, dryfried=u23575
+meat|כבד בקר|Beef liver|raw=1049, steamed=1047, fried=u13327
+meat|לב בקר|Beef heart|raw=u13321, boiled=u13322
+meat|כליות בקר|Beef kidney|raw=u13323, boiled=u13324
+meat|לשון בקר|Beef tongue|raw=1077, boiled=8359
+meat|צלעות עגל|Veal chops|raw=u17110, baked=u17112, stewed=u17111
+meat|כתף עגל|Veal shoulder|raw=u17116, baked=u17118, stewed=u17117
+meat|שניצל עגל|Veal schnitzel|raw=u17094, fried=u17097, breaded=u17096
+meat|אוסובוקו עגל|Veal shank|raw=u17276, stewed=u17277
+meat|כבד עגל|Veal liver|raw=u17202, stewed=u17203, fried=9107
+meat|צלעות טלה|Lamb chops|raw=u17239, grilled=u17240, baked=u17241
+meat|כתף טלה|Lamb shoulder|raw=u17242, grilled=u17244, stewed=u17243
+meat|שוק טלה|Lamb leg|raw=u17230, baked=u17231
+meat|אוסובוקו טלה|Lamb shank|raw=u17228, stewed=u17229
+meat|טלה טחון|Ground lamb|raw=u17224, grilled=u17225
+fish|סלמון|Salmon|raw=1297, boiled=1308, baked=1298, fried=1202, dryfried=9635, smoked=1311, canned=1310
+fish|סלמון נורווגי|Norwegian salmon|raw=u15236, baked=u15237, smoked=1307
+fish|טונה|Tuna|raw=1344, boiled=1347, baked=1340, canned=1360, cannedoil=1358
+fish|אמנון (מושט)|Tilapia (St. Peter's fish)|raw=10117, boiled=10138, baked=9800, dryfried=9634, breaded=1156
+fish|פילה אמנון קפוא|Tilapia fillet, frozen|raw=8259, baked=8260
+fish|דניס|Sea bream (denis)|raw=1134, boiled=9691, grilled=9784, breaded=9112
+fish|לברק|Sea bass (lavrak)|raw=8518, boiled=9850, baked=u15092
+fish|בקלה (מרלוזה)|Hake (bakala)|raw=1211, boiled=1206, bakedoil=1221, fried=1210, breaded=9124
+fish|קוד|Cod|raw=1183, boiled=1182, baked=u15016
+fish|סול|Sole|raw=1190, boiled=1198, bakedoil=9120, breaded=1196
+fish|הליבוט|Halibut|raw=u15036, baked=u15037
+fish|נסיכת הנילוס|Nile perch|raw=1271, boiled=1267, baked=1277, breaded=1281
+fish|בורי|Grey mullet|raw=1244, boiled=1251, baked=u15056, fried=9126
+fish|ברבוניה|Red mullet|raw=1255, grilled=1253, fried=1256
+fish|קרפיון|Carp|raw=1162, boiled=1169, bakedoil=9116, breaded=9117
+fish|פורל|Trout|raw=1333, boiled=1336, baked=9776, grilled=1335, smoked=1337
+fish|מוסר ים|Meagre (musar)|raw=8517, boiled=9687
+fish|לוקוס|Grouper (locus)|raw=1326, boiled=1332, baked=u15032
+fish|פרידה|Snapper (farida)|raw=1292, boiled=1296, dryfried=1294
+fish|בס|Striped bass|raw=10121, boiled=10135, fried=9692
+fish|מקרל|Mackerel|raw=u15046, baked=u15047, smoked=1241, canned=1240
+fish|הרינג|Herring|raw=8257, baked=u15040, pickled=1228, smoked=1229
+fish|סרדינים|Sardines|raw=1315, grilled=1316, breaded=9132, cannedoil=1322
+fish|אנשובי|Anchovies|canned=1147
+fish|שרימפס|Shrimp|raw=u15270, boiled=u15271, breaded=u15150
+fish|קלמרי|Calamari|raw=u15175, boiled=9772, breaded=9773
+eggs|ביצה|Egg|raw=1561, boiled=1564, soft=1566, poached=8840, fried=1572, dryfried=1573
+eggs|חלבון ביצה|Egg white|raw=1574, boiled=1575
+eggs|חלמון ביצה|Egg yolk|raw=1578, boiled=1579
+eggs|ביצת שליו|Quail egg|raw=u1140
+dairy|חלב 3%|Milk 3%|plain=15
+dairy|חלב 1%|Milk 1%|plain=25
+dairy|חלב 2%|Milk 2%|plain=31
+dairy|חלב מלא 3.6%|Whole milk 3.6%|plain=8616
+dairy|חלב עיזים|Goat milk|plain=32
+dairy|קוטג' 1%|Cottage cheese 1%|plain=9902
+dairy|קוטג' 3%|Cottage cheese 3%|plain=500
+dairy|קוטג' 5%|Cottage cheese 5%|plain=494
+dairy|קוטג' 9%|Cottage cheese 9%|plain=496
+dairy|גבינה לבנה 0.5%|White cheese 0.5%|plain=525
+dairy|גבינה לבנה 3%|White cheese 3%|plain=8595
+dairy|גבינה לבנה 5%|White cheese 5%|plain=532
+dairy|גבינה לבנה 9%|White cheese 9%|plain=542
+dairy|גבינה צהובה 5%|Yellow cheese 5%|plain=8608
+dairy|גבינה צהובה 9%|Yellow cheese 9%|plain=472
+dairy|גבינה צהובה 15%|Yellow cheese 15%|plain=8609
+dairy|גבינה צהובה 22%|Yellow cheese 22%|plain=431
+dairy|גבינה צהובה 28%|Yellow cheese 28%|plain=8606
+dairy|צ'דר|Cheddar|plain=413
+dairy|גאודה|Gouda|plain=471
+dairy|פרמזן|Parmesan|plain=415
+dairy|מוצרלה 20%|Mozzarella 20%|plain=8607
+dairy|מוצרלה כדורים 18%|Mozzarella balls 18%|plain=425
+dairy|גבינה בולגרית 5%|Bulgarian cheese 5%|plain=435
+dairy|גבינה בולגרית 16%|Bulgarian cheese 16%|plain=436
+dairy|גבינה בולגרית 24%|Bulgarian cheese 24%|plain=444
+dairy|פטה 20%|Feta 20%|plain=484
+dairy|פטה 5%|Feta 5%|plain=8598
+dairy|גבינה צפתית 5%|Tzfatit cheese 5%|plain=450
+dairy|גבינה צפתית 16%|Tzfatit cheese 16%|plain=441
+dairy|חלומי|Halloumi|plain=487
+dairy|ריקוטה 9%|Ricotta 9%|plain=510
+dairy|קממבר / ברי|Camembert / Brie|plain=421
+dairy|רוקפור|Roquefort|plain=417
+dairy|גבינת עיזים 20%|Goat cheese 20%|plain=8692
+dairy|גבינת שמנת 25%|Cream cheese 25%|plain=554
+dairy|מסקרפונה|Mascarpone|plain=551
+dairy|לאבנה 5%|Labneh 5%|plain=8519
+dairy|לאבנה 9%|Labneh 9%|plain=127
+dairy|יוגורט 0%|Yogurt 0%|plain=56
+dairy|יוגורט 1.5%|Yogurt 1.5%|plain=52
+dairy|יוגורט 3%|Yogurt 3%|plain=62
+dairy|יוגורט יווני 0%|Greek yogurt 0%|plain=u1256
+dairy|יוגורט יווני 5%|Greek yogurt 5%|plain=u1293
+dairy|יוגורט עיזים|Goat yogurt|plain=99
+dairy|יוגורט כבשים 5%|Sheep yogurt 5%|plain=8686
+dairy|גיל (לבן) 3%|Gil (leben) 3%|plain=94
+dairy|אשל 4.5%|Eshel 4.5%|plain=84
+dairy|שמנת חמוצה 9%|Sour cream 9%|plain=284
+dairy|שמנת חמוצה 15%|Sour cream 15%|plain=285
+dairy|שמנת לבישול 15%|Cooking cream 15%|plain=268
+dairy|שמנת מתוקה 38%|Whipping cream 38%|plain=269
+dairy|חמאה|Butter|plain=4388
+dairy|אבקת חלבון מי גבינה|Whey protein powder|plain=258
+vegetables|עגבנייה|Tomato|raw=3663, boiled=u11530, grilled=3667, fried=3669, canned=8235, dried=3679
+vegetables|עגבניית שרי|Cherry tomato|raw=3663c
+vegetables|מלפפון|Cucumber|raw=3793, pickled=4262
+vegetables|גזר|Carrot|raw=3626, boiled=8217, baked=9693
+vegetables|פלפל אדום|Red pepper|raw=3839, boiled=4033, roasted=4040, fried=4057
+vegetables|פלפל ירוק|Green pepper|raw=3837, boiled=4032
+vegetables|פלפל צהוב|Yellow pepper|raw=10147
+vegetables|פלפל חריף|Hot pepper|raw=3835, boiled=4034, fried=4059, pickled=4296
+vegetables|בצל|Onion|raw=3820, boiled=8226, bakedoil=4244, fried=4232, dryfried=9629
+vegetables|בצל ירוק|Green onion|raw=3819, boiled=4015
+vegetables|בצל שאלוט|Shallot|raw=8234
+vegetables|שום|Garlic|raw=3798
+vegetables|כרישה|Leek|raw=3802, boiled=3804
+vegetables|חסה|Lettuce|raw=3809
+vegetables|חסה ערבית (רומית)|Romaine lettuce|raw=3588
+vegetables|חסה אייסברג|Iceberg lettuce|raw=3807
+vegetables|רוקט (ארוגולה)|Arugula|raw=u11959
+vegetables|תרד|Spinach|raw=3590, boiled=3594, frozen=8302, canned=3596
+vegetables|קייל|Kale|raw=8222, boiled=8567
+vegetables|מנגולד|Swiss chard|raw=3566, boiled=8219
+vegetables|ברוקולי|Broccoli|raw=3612, boiled=8215, breaded=9374, frozen=8310
+vegetables|כרובית|Cauliflower|raw=3776, boiled=8218, breaded=9355, frozen=8301
+vegetables|כרוב לבן|White cabbage|raw=3767, boiled=8216, fried=9209, pickled=3770
+vegetables|כרוב אדום|Red cabbage|raw=3774, boiled=3948
+vegetables|כרוב סיני|Chinese cabbage|raw=3772, boiled=3932
+vegetables|כרוב ניצנים|Brussels sprouts|raw=3766, boiled=3930
+vegetables|קולורבי|Kohlrabi|raw=3801, boiled=8223
+vegetables|קישוא|Zucchini|raw=3848, boiled=4067, baked=9694
+vegetables|חציל|Eggplant|raw=3794, boiled=9795, roasted=3982, fried=4221
+vegetables|דלעת|Pumpkin|raw=9437, boiled=8228
+vegetables|דלורית|Butternut squash|raw=8230, baked=8231
+vegetables|בטטה|Sweet potato|raw=3656, boiled=3660, baked=3658, fried=3655
+vegetables|תפוח אדמה|Potato|raw=3449, boiled=3459, steamed=3471, baked=3456, roasted=3466, fried=3492
+vegetables|פטריות|Mushrooms|raw=3812, boiled=3986, fried=3990, canned=3988
+vegetables|פורטובלו|Portobello mushroom|raw=9478, grilled=8224
+vegetables|שיטאקי|Shiitake mushroom|raw=9438, boiled=3994, dried=3992
+vegetables|תירס|Corn|raw=3787, boiled=8839, canned=3964
+vegetables|אפונה ירוקה|Green peas|raw=3833, boiled=4022, frozen=8294, canned=4024
+vegetables|אפונת שלג|Snow peas|raw=3847, boiled=4064
+vegetables|שעועית ירוקה|Green beans|raw=3756, boiled=3918, boiledoil=4078, frozen=8307, canned=3920
+vegetables|סלק|Beetroot|raw=3762, boiled=9794, pickled=4248
+vegetables|סלרי|Celery|raw=3782, boiled=3956
+vegetables|שורש סלרי|Celery root|boiled=3564
+vegetables|שורש פטרוזיליה|Parsley root|raw=9532
+vegetables|גזר לבן|Parsnip|raw=8227, boiled=8239
+vegetables|לפת|Turnip|raw=3852, boiled=4068, pickled=4302
+vegetables|צנון|White radish|raw=3843
+vegetables|צנונית|Red radish|raw=3844
+vegetables|שומר|Fennel|raw=3779, boiled=3781
+vegetables|אספרגוס|Asparagus|raw=3752, boiled=3911, canned=3913
+vegetables|ארטישוק|Artichoke|raw=3909, boiled=3903
+vegetables|ארטישוק ירושלמי|Jerusalem artichoke|raw=3749, boiled=3751
+vegetables|במיה|Okra|raw=4006, boiled=4000, pickled=4277
+vegetables|נבטים סיניים|Bean sprouts|raw=3754, boiled=9529
+vegetables|נבטי אלפלפה|Alfalfa sprouts|raw=3748
+vegetables|לבבות דקל|Hearts of palm|canned=9775
+vegetables|אצות נורי|Nori seaweed|plain=3846
+vegetables|פטרוזיליה|Parsley|raw=3823
+vegetables|כוסברה|Coriander|raw=3785
+vegetables|שמיר|Dill|raw=3825
+vegetables|נענע|Mint|raw=3826
+vegetables|בזיליקום|Basil|raw=3829
+vegetables|ג'ינג'ר|Ginger|raw=3565
+vegetables|זיתים ירוקים|Green olives|plain=4279
+vegetables|זיתים שחורים|Black olives|plain=4282
+fruit|תפוח עץ|Apple|raw=3201, baked=3212, dried=3161
+fruit|בננה|Banana|raw=3225
+fruit|תפוז|Orange|raw=3120
+fruit|קלמנטינה|Clementine|raw=3127
+fruit|אשכולית|Grapefruit|raw=3106
+fruit|פומלה|Pomelo|raw=3107
+fruit|לימון|Lemon|raw=3115
+fruit|ליים|Lime|raw=3119
+fruit|אבטיח|Watermelon|raw=3322
+fruit|מלון|Melon|raw=3228
+fruit|מלון דבש (מלון ירוק)|Honeydew melon|raw=3261
+fruit|ענבים|Grapes|raw=3250
+fruit|צימוקים|Raisins|plain=3199
+fruit|תות שדה|Strawberries|raw=3339, frozen=3344
+fruit|אוכמניות|Blueberries|raw=3327, frozen=3331
+fruit|פטל|Raspberries|raw=8211
+fruit|פטל שחור|Blackberries|raw=3325
+fruit|חמוציות מיובשות|Dried cranberries|plain=3170
+fruit|אבוקדו|Avocado|raw=3223
+fruit|אגס|Pear|raw=3283, baked=3290, dried=3189
+fruit|אפרסק|Peach|raw=3276, dried=3186, canned=3278
+fruit|נקטרינה|Nectarine|raw=3269
+fruit|משמש|Apricot|raw=3216, dried=3165
+fruit|שזיף|Plum|raw=3301, dried=3193
+fruit|דובדבנים|Cherries|raw=3240
+fruit|מנגו|Mango|raw=3263, dried=3184
+fruit|אננס|Pineapple|raw=3294, dried=3192, canned=3300
+fruit|קיווי|Kiwi|raw=3255
+fruit|תמר מג'הול|Medjool date|plain=8213
+fruit|תמר לח|Fresh date|plain=3178
+fruit|תמר מיובש|Dried date|plain=3171
+fruit|רימון|Pomegranate|raw=3308
+fruit|אפרסמון|Persimmon|raw=3292
+fruit|תאנה|Fig|raw=3247, dried=3180
+fruit|פפאיה|Papaya|raw=3272, dried=3185
+fruit|גויאבה|Guava|raw=3253
+fruit|ליצ'י|Lychee|raw=3256
+fruit|פסיפלורה|Passion fruit|raw=3274
+fruit|צבר (סברס)|Prickly pear|raw=3234
+fruit|שסק|Loquat|raw=8208
+fruit|אנונה|Custard apple|raw=8202
+fruit|פיג'ויה|Feijoa|raw=3232
+fruit|קרמבולה|Star fruit|raw=3229
+fruit|קוקוס|Coconut|raw=1832, dried=1833
+grains|אורז לבן|White rice|dry=2730, boiled=8554
+grains|אורז מלא|Brown rice|dry=2726, boiled=2727, fried=2729
+grains|אורז בר|Wild rice|boiled=2731
+grains|פסטה|Pasta|dry=8823, boiled=8552
+grains|פסטה מחיטה מלאה|Whole wheat pasta|dry=2620, boiled=2659
+grains|אטריות אורז|Rice noodles|dry=8817, boiled=8818
+grains|אטריות ביצים|Egg noodles|boiled=2621
+grains|פתיתים|Ptitim (Israeli couscous)|dry=2622, boiled=2625
+grains|קוסקוס|Couscous|dry=2768, boiled=10127
+grains|קוסקוס מלא|Whole wheat couscous|dry=2770, boiledoil=9783
+grains|קינואה|Quinoa|dry=2771, boiled=2773
+grains|בורגול|Bulgur|dry=8812, boiled=9550
+grains|כוסמת|Buckwheat|dry=2671, boiled=2668
+grains|שיבולת שועל (קוואקר)|Oats (Quaker)|dry=8199, boiled=2712
+grains|גריסי פנינה|Pearl barley|dry=2667, boiled=8811
+grains|כוסמין|Spelt|dry=8819, boiled=8820
+grains|חיטה|Wheat grain|dry=2769, boiled=9848
+grains|דוחן|Millet|dry=8814, boiled=2694
+grains|אמרנט|Amaranth|dry=9859, boiled=9858
+grains|פולנטה|Polenta|dry=2678, boiled=9660
+grains|סולת|Semolina|plain=2737
+grains|קמח לבן|White flour|plain=1910
+grains|קמח מלא|Whole wheat flour|plain=1915
+grains|קמח טף|Teff flour|plain=1916
+grains|קמח חומוס|Chickpea flour|plain=8270
+grains|קורנפלור|Cornstarch|plain=2685
+grains|סובין חיטה|Wheat bran|plain=2894
+grains|סובין שיבולת שועל|Oat bran|plain=2899
+grains|נבט חיטה|Wheat germ|plain=2891
+grains|לחם לבן|White bread|plain=1919, toasted=1921
+grains|לחם אחיד|Standard bread|plain=2062
+grains|לחם מחיטה מלאה|Whole wheat bread|plain=8348
+grains|לחם שיפון|Rye bread|plain=8354
+grains|לחם כוסמין|Spelt bread|plain=2045
+grains|לחם קל|Light bread|plain=8343
+grains|חלה|Challah|plain=1958, toasted=1962
+grains|בגט|Baguette|plain=1932, toasted=1933
+grains|לחמנייה|Bread roll|plain=10124, toasted=1975
+grains|פיתה|Pita|plain=1955, toasted=1949
+grains|פיתה מקמח מלא|Whole wheat pita|plain=8887
+grains|טורטייה|Tortilla|plain=9729
+grains|טורטייה מחיטה מלאה|Whole wheat tortilla|plain=2052
+grains|טורטיית תירס|Corn tortilla|plain=2051
+grains|פריכיות אורז מלא|Brown rice cakes|plain=2566
+grains|מצה|Matza|plain=2534
+grains|מצה מחיטה מלאה|Whole wheat matza|plain=2536
+grains|קמח מצה|Matza meal|plain=2537
+grains|קמח שיפון|Rye flour|plain=2033
+grains|פירורי לחם|Breadcrumbs|plain=1986
+grains|קורנפלקס|Cornflakes|plain=2826
+grains|ברנפלקס|Bran flakes|plain=2837
+grains|גרנולה|Granola|plain=2849
+legumes|עדשים|Lentils|dry=1672, boiled=1669
+legumes|חומוס גרגירים|Chickpeas|dry=1655, boiled=1653, toasted=1674, canned=1657
+legumes|סלט חומוס (ממרח)|Hummus with tahini|plain=1646
+legumes|שעועית לבנה|White beans|dry=1607, boiled=1605, frozen=8306
+legumes|שעועית אדומה|Red kidney beans|dry=1627, boiled=u16033, canned=8262
+legumes|שעועית שחורה|Black beans|dry=u16014, boiled=8261
+legumes|לוביה|Black-eyed peas|dry=9718, boiled=9717
+legumes|שעועית מש|Mung beans|boiled=9535
+legumes|פול יבש|Fava beans, dried|dry=1628, boiled=1629
+legumes|פול טרי|Fava beans, fresh|raw=1619, boiled=1617, frozen=8303
+legumes|אפונה יבשה|Split peas|dry=1664, boiled=1661
+legumes|פולי סויה|Soybeans|dry=1637, boiled=1632, toasted=1679
+legumes|אדממה|Edamame|frozen=8220, boiled=8221
+legumes|תורמוס|Lupin beans|dry=1631, boiled=1630
+legumes|טופו|Tofu, firm|plain=10141, fried=9173
+legumes|טופו רך|Tofu, soft|plain=1704
+legumes|טמפה|Tempeh|raw=1698, boiled=9589
+legumes|פתיתי סויה|Soy flakes (TVP)|dry=1633, boiled=1638
+legumes|סייטן|Seitan|plain=9851
+nuts|שקדים|Almonds|raw=1815, toasted=1822
+nuts|אגוזי מלך|Walnuts|raw=1854
+nuts|אגוזי קשיו|Cashews|raw=1828, toasted=8847
+nuts|פיסטוק|Pistachios|raw=1848, toasted=1852
+nuts|אגוזי לוז|Hazelnuts|raw=1834, toasted=1836
+nuts|פקאן|Pecans|raw=1845, toasted=8248
+nuts|אגוזי ברזיל|Brazil nuts|raw=1825
+nuts|מקדמיה|Macadamia|plain=1838
+nuts|צנוברים|Pine nuts|raw=1847
+nuts|בוטנים|Peanuts|raw=8263, toasted=1843
+nuts|ערמונים|Chestnuts|raw=1830, boiled=1831, toasted=1829
+nuts|חמאת בוטנים|Peanut butter|plain=1858
+nuts|חמאת שקדים|Almond butter|plain=8246
+nuts|טחינה גולמית|Raw tahini|plain=1898
+nuts|טחינה משומשום מלא|Whole sesame tahini|plain=1890
+nuts|שומשום|Sesame seeds|raw=8242
+nuts|גרעיני חמנייה|Sunflower seeds|raw=1873, toasted=9631
+nuts|גרעיני דלעת|Pumpkin seeds|raw=1869
+nuts|גרעיני אבטיח|Watermelon seeds|toasted=1878
+nuts|זרעי צ'יה|Chia seeds|raw=9440
+nuts|זרעי פשתן|Flax seeds|raw=1899
+nuts|זרעי המפ|Hemp seeds|raw=u12012
+nuts|פרג|Poppy seeds|raw=1900
+oils|שמן זית|Olive oil|plain=4443
+oils|שמן קנולה|Canola oil|plain=4446
+oils|שמן חמניות|Sunflower oil|plain=4451
+oils|שמן סויה|Soybean oil|plain=4449
+oils|שמן תירס|Corn oil|plain=4440
+oils|שמן אבוקדו|Avocado oil|plain=9808
+oils|שמן קוקוס|Coconut oil|plain=4438
+oils|שמן שומשום|Sesame oil|plain=4448
+oils|שמן פשתן|Flaxseed oil|plain=4442
+oils|סמנה (חמאה מזוככת)|Ghee|plain=4424
+pantry|דבש|Honey|plain=4544
+pantry|סילאן|Date syrup (silan)|plain=4547
+pantry|סירופ מייפל|Maple syrup|plain=4528
+pantry|סוכר לבן|White sugar|plain=4500
+pantry|סוכר חום|Brown sugar|plain=4502
+pantry|ריבה|Jam|plain=4577
+pantry|שוקולד מריר 70-85%|Dark chocolate 70-85%|plain=8810
+pantry|שוקולד מריר 60-69%|Dark chocolate 60-69%|plain=8809
+pantry|שוקולד חלב|Milk chocolate|plain=4644
+pantry|שוקולד לבן|White chocolate|plain=4678
+pantry|אבקת קקאו|Cocoa powder|plain=245
+pantry|חלבה|Halva|plain=4711
+pantry|רסק עגבניות|Tomato paste|plain=3716
+pantry|קטשופ|Ketchup|plain=3700
+pantry|מיונז|Mayonnaise|plain=4466
+pantry|חרדל|Mustard|plain=4273
+pantry|רוטב סויה|Soy sauce|plain=1706
+pantry|חומץ|Vinegar|plain=3414
+pantry|חומץ בלסמי|Balsamic vinegar|plain=8796
+pantry|קינמון|Cinnamon|plain=8779
+pantry|פפריקה|Paprika|plain=8787
+pantry|כורכום|Turmeric|plain=8792
+pantry|כמון|Cumin|plain=u2014
+pantry|פלפל שחור|Black pepper|plain=u2030
+pantry|מלח|Salt|plain=4497
+drinks|מים|Water|plain=4950
+drinks|קפה שחור ללא סוכר|Black coffee, no sugar|plain=4806
+drinks|תה צמחים|Herbal tea|plain=4838
+drinks|מיץ תפוזים סחוט|Fresh orange juice|plain=3148
+drinks|מיץ תפוחים|Apple juice|plain=3376
+drinks|מיץ ענבים|Grape juice|plain=3384
+drinks|מיץ גזר|Carrot juice|plain=3644
+drinks|מי קוקוס|Coconut water|plain=8245
+drinks|חלב קוקוס|Coconut milk|plain=1864
+drinks|משקה סויה ללא סוכר|Soy drink, unsweetened|plain=1760
+drinks|משקה שקדים ללא סוכר|Almond drink, unsweetened|plain=9549
+drinks|משקה שיבולת שועל|Oat drink|plain=10148
+drinks|משקה אורז|Rice drink|plain=4824
+drinks|קולה|Cola|plain=4843
+drinks|קולה דיאט|Diet cola|plain=4844
+drinks|בירה|Beer|plain=4918
+drinks|יין|Wine|plain=8251

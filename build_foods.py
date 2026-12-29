@@ -1,174 +1,125 @@
-# Builds foods.js from the Israeli Ministry of Health food database (Tzameret, data.gov.il).
-# Run: python3 build_foods.py
+# Builds foods.js from foods_list.txt and two official databases:
+#   1. The Israeli Ministry of Health food database (Tzameret, data.gov.il)
+#   2. USDA FoodData Central, SR Legacy (used where the Israeli database has no such cooked version)
+# Run: python3 build_foods.py [folder to keep the downloads in]
+import io
 import json
+import os
+import sys
 import urllib.request
+import zipfile
 
 API = 'https://data.gov.il/api/3/action/datastore_search?limit=60000&resource_id='
-FOODS_ID = 'c3cb0630-0650-46c1-a068-82d575c094b2'
-WEIGHTS_ID = '755d28c0-75f7-40e1-9c8c-ecdd106f9b2d'
-UNITS_ID = '98fb46fe-e8de-4067-94d2-b0a8ea4269da'
+USDA = 'https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip'
+CACHE = sys.argv[1] if len(sys.argv) > 1 else 'downloads'
 
-# code | Hebrew name | English name
-LIST = """
-1561|ביצה|Egg
-1574|חלבון ביצה|Egg white
-15|חלב 3%|Milk 3%
-25|חלב 1%|Milk 1%
-500|קוטג' 3%|Cottage cheese 3%
-494|קוטג' 5%|Cottage cheese 5%
-532|גבינה לבנה 5%|White cheese 5%
-431|גבינה צהובה 22%|Yellow cheese 22%
-8609|גבינה צהובה 15%|Yellow cheese 15%
-436|גבינה בולגרית 16%|Bulgarian cheese 16%
-450|גבינה צפתית 5%|Tzfatit cheese 5%
-8607|מוצרלה 20%|Mozzarella 20%
-62|יוגורט 3%|Yogurt 3%
-285|שמנת חמוצה 15%|Sour cream 15%
-4388|חמאה|Butter
-811|חזה עוף אפוי|Chicken breast, baked
-8186|ירך עוף צלויה|Chicken thigh, roasted
-944|חזה הודו מבושל|Turkey breast, cooked
-1478|בשר בקר טחון מבושל|Ground beef, cooked
-600|אנטריקוט לא מבושל|Entrecote, raw
-605|סינטה לא מבושלת|Sirloin, raw
-1047|כבד בקר מאודה|Beef liver, steamed
-1053|כבד עוף מאודה|Chicken liver, steamed
-1298|סלמון אפוי|Salmon, baked
-1360|טונה במים|Tuna in water
-8260|אמנון אפוי|Tilapia, baked
-9691|דניס מבושל|Sea bream, cooked
-1206|בקלה מבושל|Cod, cooked
-1322|סרדינים בשמן|Sardines in oil
-1240|מקרל משומר|Mackerel, canned
-3612|ברוקולי טרי|Broccoli, raw
-8215|ברוקולי מבושל|Broccoli, cooked
-3590|תרד טרי|Spinach, raw
-3594|תרד מבושל|Spinach, cooked
-3663|עגבניה|Tomato
-3793|מלפפון|Cucumber
-3626|גזר|Carrot
-3839|פלפל אדום|Red pepper
-3837|פלפל ירוק|Green pepper
-3820|בצל|Onion
-3798|שום|Garlic
-3809|חסה|Lettuce
-3767|כרוב לבן|White cabbage
-3774|כרוב אדום|Red cabbage
-3776|כרובית|Cauliflower
-8222|קייל|Kale
-3848|קישוא|Zucchini
-3794|חציל|Eggplant
-9437|דלעת|Pumpkin
-3660|בטטה מבושלת|Sweet potato, cooked
-3459|תפוח אדמה מבושל|Potato, boiled
-3812|פטריות|Mushrooms
-3964|תירס משומר|Sweet corn, canned
-4022|אפונה ירוקה מבושלת|Green peas, cooked
-3918|שעועית ירוקה מבושלת|Green beans, cooked
-3762|סלק|Beetroot
-3823|פטרוזיליה|Parsley
-3782|סלרי|Celery
-3201|תפוח עץ|Apple
-3225|בננה|Banana
-3120|תפוז|Orange
-3127|קלמנטינה|Clementine
-3106|אשכולית|Grapefruit
-3115|לימון|Lemon
-3322|אבטיח|Watermelon
-3228|מלון|Melon
-3250|ענבים|Grapes
-3339|תות שדה|Strawberries
-3327|אוכמניות|Blueberries
-3223|אבוקדו|Avocado
-3283|אגס|Pear
-3276|אפרסק|Peach
-3263|מנגו|Mango
-3294|אננס|Pineapple
-3255|קיווי|Kiwi
-8213|תמר מג'הול|Medjool date
-3308|רימון|Pomegranate
-3301|שזיף|Plum
-3216|משמש|Apricot
-3292|אפרסמון|Persimmon
-2727|אורז מלא מבושל|Brown rice, cooked
-8554|אורז לבן מבושל|White rice, cooked
-2659|פסטה מחיטה מלאה מבושלת|Whole wheat pasta, cooked
-2773|קינואה מבושלת|Quinoa, cooked
-9550|בורגול מבושל|Bulgur, cooked
-8199|שיבולת שועל|Oats, dry
-8348|לחם מחיטה מלאה|Whole wheat bread
-2062|לחם אחיד|Standard bread
-1955|פיתה|Pita
-1669|עדשים מבושלות|Lentils, cooked
-1653|חומוס גרגירים מבושל|Chickpeas, cooked
-1646|סלט חומוס עם טחינה|Hummus with tahini
-1898|טחינה גולמית|Raw tahini
-10141|טופו|Tofu, firm
-1815|שקדים|Almonds
-1854|אגוזי מלך|Walnuts
-1828|אגוזי קשיו|Cashews
-8263|בוטנים|Peanuts
-1858|חמאת בוטנים|Peanut butter
-1873|גרעיני חמניות|Sunflower seeds
-9440|זרעי צ'יה|Chia seeds
-1899|זרעי פשתן|Flax seeds
-4443|שמן זית|Olive oil
-4282|זיתים שחורים|Black olives
-4544|דבש|Honey
-8810|שוקולד מריר 70-85%|Dark chocolate 70-85%
-"""
-
-# our key: database column
+# our key: (column in the Israeli database, nutrient number in the USDA database)
 NUTRIENTS = {
-    'kcal': 'food_energy', 'protein': 'protein', 'carbs': 'carbohydrates', 'fat': 'total_fat',
-    'fiber': 'total_dietary_fiber', 'sugar': 'total_sugars', 'satfat': 'saturated_fat',
-    'cholesterol': 'cholesterol', 'sodium': 'sodium', 'calcium': 'calcium', 'iron': 'iron',
-    'magnesium': 'magnesium', 'phosphorus': 'phosphorus', 'potassium': 'potassium', 'zinc': 'zinc',
-    'copper': 'copper', 'selenium': 'selenium', 'vitA': 'vitamin_a_re', 'vitC': 'vitamin_c',
-    'vitD': 'vitamin_d', 'vitE': 'vitamin_e', 'vitK': 'vitamin_k', 'b1': 'thiamin', 'b2': 'riboflavin',
-    'b3': 'niacin', 'b6': 'vitamin_b6', 'folate': 'folate', 'b12': 'vitamin_b12', 'choline': 'choline',
+    'kcal': ('food_energy', '208'), 'protein': ('protein', '203'), 'carbs': ('carbohydrates', '205'),
+    'fat': ('total_fat', '204'), 'fiber': ('total_dietary_fiber', '291'), 'sugar': ('total_sugars', '269'),
+    'satfat': ('saturated_fat', '606'), 'cholesterol': ('cholesterol', '601'), 'sodium': ('sodium', '307'),
+    'calcium': ('calcium', '301'), 'iron': ('iron', '303'), 'magnesium': ('magnesium', '304'),
+    'phosphorus': ('phosphorus', '305'), 'potassium': ('potassium', '306'), 'zinc': ('zinc', '309'),
+    'copper': ('copper', '312'), 'selenium': ('selenium', '317'), 'vitA': ('vitamin_a_re', '320'),
+    'vitC': ('vitamin_c', '401'), 'vitD': ('vitamin_d', '328'), 'vitE': ('vitamin_e', '323'),
+    'vitK': ('vitamin_k', '430'), 'b1': ('thiamin', '404'), 'b2': ('riboflavin', '405'),
+    'b3': ('niacin', '406'), 'b6': ('vitamin_b6', '415'), 'folate': ('folate', '417'),
+    'b12': ('vitamin_b12', '418'), 'choline': ('choline', '421'),
 }
 
-
-def records(resource_id):
-    with urllib.request.urlopen(API + resource_id, timeout=120) as reply:
-        return json.load(reply)['result']['records']
-
-
-foods = {str(r['Code']): r for r in records(FOODS_ID)}
-unit_names = {r['smlmida']: ' '.join(r['shmmida'].split()) for r in records(UNITS_ID)}
-weights = records(WEIGHTS_ID)
-
-# English names for the unit words in the database
-ENGLISH = {
+# English names for the unit words in the Israeli database. Units that are not here are left out.
+UNITS = {
     'יחידה': 'unit', 'יחידה קטנה מאד': 'very small unit', 'יחידה קטנה': 'small unit',
     'יחידה בינונית': 'medium unit', 'יחידה גדולה': 'large unit', 'יחידה גדולה מאד': 'very large unit',
     'כוס': 'cup', 'כוס קוביות': 'cup, cubes', 'כוס פרוסות': 'cup, sliced', 'כוס קצוץ': 'cup, chopped',
     'כוס מעוך': 'cup, mashed', 'כף': 'tablespoon', 'כפית': 'teaspoon', 'פרוסה': 'slice',
     'פרוסה דקה': 'thin slice', 'פרוסה בינונית': 'medium slice', 'פרוסה עבה': 'thick slice',
-    'גביע': 'tub', 'מנה': 'serving', 'מנה קטנה': 'small serving', 'מנה בינונית': 'medium serving',
-    'מנה גדולה': 'large serving', 'קופסה': 'can/box', 'אריזה אישית': 'single pack', 'פיתה': 'pita',
-    'חופן': 'handful', 'עלה': 'leaf', 'גבעול': 'stalk', 'שן': 'clove', 'פרח': 'floret',
-    'ראש': 'head', 'קלח': 'cob', 'פלח': 'wedge', 'פילה קטן': 'small fillet',
-    'פילה בינוני': 'medium fillet', 'פילה גדול': 'large fillet',
+    'גביע': 'tub', 'גביע קטן': 'small tub', 'מנה': 'serving', 'מנה קטנה': 'small serving',
+    'מנה בינונית': 'medium serving', 'מנה גדולה': 'large serving', 'קופסה': 'can/box',
+    'אריזה אישית': 'single pack', 'פחית': 'can', 'כוס ליין': 'wine glass', 'פיתה': 'pita',
+    'לחמניה': 'roll', 'חופן': 'handful', 'עלה': 'leaf', 'גבעול': 'stalk', 'שן': 'clove', 'פרח': 'floret',
+    'ראש': 'head', 'קלח': 'cob', 'פלח': 'wedge', 'עיגול/כדור': 'ball', 'ריבוע/ קוביה': 'cube/square',
+    'פילה קטן': 'small fillet', 'פילה בינוני': 'medium fillet', 'פילה גדול': 'large fillet',
+    'קטן ללא עצם': 'small, boneless', 'בינוני ללא עצם': 'medium, boneless', 'גדול ללא עצם': 'large, boneless',
 }
 
-result = []
-for line in LIST.strip().split('\n'):
-    code, he, en = line.split('|')
-    row = foods[code]
-    n = {key: row[column] for key, column in NUTRIENTS.items() if row[column] not in (None, '')}
+# Values in the Israeli database that cannot be right. They are left empty, so the app shows them as missing.
+WRONG = {
+    '605': 'saturated_fat',   # raw sirloin: 99% of its fat is saturated
+    '1307': 'saturated_fat',  # smoked salmon: far more than the same fish raw
+    '10117': 'vitamin_d', '10138': 'vitamin_d', '9800': 'vitamin_d', '9634': 'vitamin_d', '1156': 'vitamin_d',  # tilapia: 48-65, but its fillet has 3.1
+    '9776': 'selenium', '9116': 'selenium', '9117': 'selenium',  # trout and carp: 7-10 times more than raw
+    '1657': 'vitamin_b6',     # canned chickpeas: twice as much as dry ones
+    '3781': 'potassium', '1638': 'potassium',  # boiled fennel and soy flakes: much more than before cooking
+    '9851': 'calcium',        # seitan: 4 times more than pure wheat gluten
+    '8303': 'folate',         # frozen fava beans: 6 times more than fresh
+}
+
+os.makedirs(CACHE, exist_ok=True)
+
+
+def download(name, url):
+    path = os.path.join(CACHE, name)
+    if not os.path.exists(path):
+        with urllib.request.urlopen(url, timeout=300) as reply, open(path, 'wb') as out:
+            out.write(reply.read())
+    return path
+
+
+def israeli_table(name, resource_id):
+    with open(download(name, API + resource_id), encoding='utf-8') as f:
+        return json.load(f)['result']['records']
+
+
+israeli = {str(r['Code']): r for r in israeli_table('foods.json', 'c3cb0630-0650-46c1-a068-82d575c094b2')}
+unit_names = {str(r['smlmida']): ' '.join(r['shmmida'].split())
+              for r in israeli_table('units.json', '98fb46fe-e8de-4067-94d2-b0a8ea4269da')}
+unit_weights = {}
+for w in israeli_table('names.json', '755d28c0-75f7-40e1-9c8c-ecdd106f9b2d'):
+    unit_weights.setdefault(w['mmitzrach'], []).append(w)
+
+with zipfile.ZipFile(download('sr.zip', USDA)) as z:
+    usda = {str(f['ndbNumber']): f for f in json.load(io.BytesIO(z.read(z.namelist()[0])))['SRLegacyFoods']}
+
+
+def variant(prep, code):
+    """One cooking method of one food: its values per 100 g, its units and where they came from."""
+    if code.startswith('u'):
+        row = usda[code[1:]]
+        amounts = {x['nutrient']['number']: x.get('amount') for x in row['foodNutrients']}
+        if amounts.get('291'):  # USDA counts fibre inside the carbs, the Israeli database does not
+            amounts['205'] = max(0, amounts['205'] - amounts['291'])
+        values = [amounts.get(number) for _, number in NUTRIENTS.values()]
+        return {'id': code, 'prep': prep, 'source': row['description'].split(' (Includes')[0], 'units': [],
+                'n': [None if v is None else round(v, 3) for v in values]}
+    cherry = code.endswith('c')
+    full_id, code = 't' + code, code.rstrip('c')
+    row = israeli[code]
+    values = [None if WRONG.get(code) == column else row[column] for column, _ in NUTRIENTS.values()]
     units = []
-    for w in weights:
-        if w['mmitzrach'] != code:
+    for w in unit_weights.get(code, []):
+        name = unit_names.get(str(w['mida']))
+        if name in UNITS and float(w['mishkal']) > 0:
+            units.append([name, UNITS[name], round(float(w['mishkal']), 1)])
+    if cherry:
+        units = [['יחידה', 'unit', u[2]] for u in units if u[0] == 'יחידה קטנה מאד']
+    return {'id': full_id, 'prep': prep, 'source': ' '.join(row['shmmitzrach'].split()), 'units': units,
+            'n': [None if v in (None, '') else round(float(v), 3) for v in values]}
+
+
+foods = []
+with open('foods_list.txt', encoding='utf-8') as f:
+    for line in f:
+        if line.startswith('#') or not line.strip():
             continue
-        unit = unit_names.get(int(w['mida']), unit_names.get(w['mida']))
-        # grams and kilograms are left out: the app already has grams
-        if unit in ENGLISH:
-            units.append({'he': unit, 'en': ENGLISH[unit], 'g': round(float(w['mishkal']), 1)})
-    result.append({'id': 't' + code, 'he': he, 'en': en, 'source': row['shmmitzrach'], 'n': n, 'units': units})
+        category, he, en, versions = line.strip().split('|')
+        preps = [variant(*v.strip().split('=')) for v in versions.split(',')]
+        foods.append({'id': preps[0]['id'], 'cat': category, 'he': he, 'en': en, 'preps': preps})
 
 with open('foods.js', 'w', encoding='utf-8') as out:
-    out.write('// Values per 100 g. Source: Israeli Ministry of Health food database (data.gov.il)\n')
-    out.write('const FOODS = [\n' + ',\n'.join(json.dumps(f, ensure_ascii=False) for f in result) + '\n];\n')
-print(len(result), 'foods')
+    out.write('// Made by build_foods.py. Values per 100 g, in the order of FOOD_COLUMNS.\n')
+    out.write('// Ids: t = Israeli Ministry of Health database (data.gov.il), u = USDA SR Legacy\n')
+    out.write('const FOOD_COLUMNS = ' + json.dumps(list(NUTRIENTS)) + ';\n')
+    lines = [json.dumps(f, ensure_ascii=False, separators=(',', ':')) for f in foods]
+    out.write('const FOODS = [\n' + ',\n'.join(lines) + '\n];\n')
+print(len(foods), 'foods,', sum(len(f['preps']) for f in foods), 'versions')

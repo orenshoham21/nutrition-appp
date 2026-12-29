@@ -1,0 +1,30 @@
+name: Reminder
+on:
+  workflow_dispatch: # the "Run workflow" button sends a notification right away
+  schedule: # every hour from 12:00 to 23:00 in Israel, summer and winter (times here are UTC). send.js sends only at the chosen hour
+    - cron: '7 9 * * *'
+    - cron: '7 10 * * *'
+    - cron: '7 11 * * *'
+    - cron: '7 12 * * *'
+    - cron: '7 13 * * *'
+    - cron: '7 14 * * *'
+    - cron: '7 15 * * *'
+    - cron: '7 16 * * *'
+    - cron: '7 17 * * *'
+    - cron: '7 18 * * *'
+    - cron: '7 19 * * *'
+    - cron: '7 20 * * *'
+    - cron: '7 21 * * *'
+permissions:
+  contents: read
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund web-push@4.0.0
+      - run: node send.js
+        env:
+          PUSH: ${{ secrets.PUSH }}
+          SCHEDULE: ${{ github.event.schedule }}
