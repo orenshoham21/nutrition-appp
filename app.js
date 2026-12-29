@@ -12,6 +12,8 @@ let profile = load('profile', {});
 let weights = load('weights', {});        // date -> kg
 let rules = load('rules', []);            // reminders: { key, percent }
 let remindHour = load('remindHour', 20);
+let myMeals = load('myMeals', []);        // see meals.js
+let supplements = load('supplements', []); // see supplements.js
 
 const $ = (selector) => document.querySelector(selector);
 const screen = $('#screen');
@@ -34,6 +36,7 @@ const ICONS = {
   mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>', pencil: '<path d="M4 20l1-4L16 5l3 3L8 19z"/>', trash: '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',
   star: '<path d="M12 4l2.500 5.200 5.500.8-4 4 1 5.700-5-2.800-5 2.800 1-5.700-4-4 5.500-.8z"/>', bell: '<path d="M6 16V11a6 6 0 0112 0v5l1.500 2h-15zM10 21h4"/>', copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>',
   down: '<path d="M6 9l6 6 6-6"/>', check: '<path d="M5 12.500l4.500 4.500L19 7.500"/>', alert: '<path d="M12 4L2.500 20h19zM12 10v4.500M12 17.300v.2"/>',
+  meal: '<path d="M3 11h18a9 9 0 01-18 0zM8 8c-1-1.500 1-2 0-4M12 8c-1-1.500 1-2 0-4M16 8c-1-1.500 1-2 0-4"/>',
   ideas: '<path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.500 10.900c.6.5 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0012 3z"/>'
 };
 const icon = (name) => `<svg class="icon ${name}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
@@ -104,7 +107,7 @@ function amountText(amount, unit, grams) {
   const isGrams = unit[1] === TEXT.grams[1];
   return isGrams ? `${round(amount)} ${t('g')}` : `${round(amount)} × ${name} (${Math.round(grams)} ${t('g')})`;
 }
-const entryText = (e) => [amountText(e.amount, e.unit, e.grams), entryPrep(e)].filter(Boolean).join(' · ');
+const entryText = (e) => e.meal === 'supp' ? `${round(e.amount)} × ${e.unit[lang]}` : [amountText(e.amount, e.unit, e.grams), entryPrep(e)].filter(Boolean).join(' · ');
 
 function makeEntry(food, version, amount, unit, meal) {
   const entry = {
@@ -130,6 +133,7 @@ function pastFoods() {
   const seen = new Set(), list = [];
   for (const day of Object.keys(diary).sort().reverse()) {
     for (const e of [...diary[day]].reverse()) {
+      if (e.meal === 'supp') continue;
       const key = e.id || e.he + e.en;
       if (!seen.has(key)) { seen.add(key); list.push(e); }
     }
@@ -165,10 +169,11 @@ function totals(list) {
   for (const entry of list) {
     const n = entryValues(entry);
     for (const key in NUTRIENTS) {
-      if (n[key] == null) missing[key] = true;
+      if (n[key] == null) missing[key] = missing[key] || entry.meal !== 'supp';
       else sum[key] = (sum[key] || 0) + n[key] * entry.grams / 100;
     }
   }
+  for (const key in missing) if (!missing[key]) delete missing[key];
   return { sum, missing };
 }
 
@@ -274,20 +279,24 @@ function showDiary() {
       ${goal ? `<p class="eaten">${NUTRIENTS.kcal[lang]}: ${kcal.toLocaleString('en')} ${t('outOf')} ${goal.kcal.toLocaleString('en')}</p>` : ''}
     </header>
     ${goal ? '' : `<button class="note link" id="fill">${t('fillProfile')}<b>${t('toProfile')}</b></button>`}
-    ${lowWarning()}${longLowBanner()}${reminderBanner()}
-    ${MEALS.map((meal) => {
+    ${lowWarning()}${backupBanner()}${longLowBanner()}${reminderBanner()}
+    ${SECTIONS.map((meal) => {
       const mine = list.map((e, i) => [e, i]).filter(([e]) => e.meal === meal);
       const total = mine.reduce((all, [e]) => all + entryKcal(e), 0);
-      return `<section class="card"><div class="cardhead"><h2>${t(meal)}</h2><span class="muted">${mine.length ? kcalText(total) : ''}</span>
-          <button class="round soft" data-meal="${meal}" aria-label="${t('addFood')}: ${t(meal)}">${icon('plus')}</button></div>
-        ${mine.map(([e, i]) => `<button class="item" data-entry="${i}"><span><b>${safe(foodName(e))}</b><small>${safe(entryText(e))}</small></span><span class="kcal">${entryKcal(e)}</span></button>`).join('')}
-        ${!mine.length && before.some((e) => e.meal === meal) ? `<button class="textbutton" data-copy="${meal}">${icon('copy')}${t('copyYesterday')}</button>` : !mine.length ? `<p class="muted empty">${t('emptyMeal')}</p>` : ''}</section>`;
+      return `<section class="card"><div class="cardhead"><h2>${t(meal)}</h2><span class="muted">${mine.length && meal !== 'supp' ? kcalText(total) : ''}</span>
+          <button class="round soft" data-meal="${meal}" aria-label="${meal === 'supp' ? t('suppAdd') : `${t('addFood')}: ${t(meal)}`}">${icon('plus')}</button></div>
+        ${mine.map(([e, i]) => `<button class="item" data-entry="${i}"><span><b>${safe(foodName(e))}</b><small>${safe(entryText(e))}</small></span><span class="kcal">${meal === 'supp' ? '' : entryKcal(e)}</span></button>`).join('')}
+        ${mine.length > 1 && meal !== 'supp' ? `<button class="textbutton" data-savemeal="${meal}">${icon('meal')}${t('saveMeal')}</button>` : ''}
+        ${!mine.length && before.some((e) => e.meal === meal) ? `<button class="textbutton" data-copy="${meal}">${icon('copy')}${t('copyYesterday')}</button>` : !mine.length ? `<p class="muted empty">${t(meal === 'supp' ? 'emptySupp' : 'emptyMeal')}</p>` : ''}</section>`;
     }).join('')}`;
   dateButtons();
   on('#fill', () => openTab('profile'));
   on('#longLow', openLongLow);
-  on('[data-meal]', (b) => openAdd(b.dataset.meal));
-  on('[data-entry]', (b) => go('food', { entry: list[b.dataset.entry] }));
+  on('[data-meal]', (b) => (b.dataset.meal === 'supp' ? go('supplements') : openAdd(b.dataset.meal)));
+  on('[data-entry]', (b) => { const entry = list[b.dataset.entry]; if (entry.meal === 'supp') go('supplements'); else go('food', { entry }); });
+  on('[data-savemeal]', (b) => go('meal', { items: list.filter((e) => e.meal === b.dataset.savemeal) }));
+  on('#backupNow', exportBackup);
+  on('#backupLater', () => { store('backupLater', today()); render(); });
   on('[data-copy]', (b) => {
     addEntries(before.filter((e) => e.meal === b.dataset.copy).map((e) => ({ ...e })));
     render();
@@ -300,7 +309,7 @@ function showNutrients() {
   const goal = targets();
   let list = diary[date] || [], days = 1;
   if (period === 'week') {
-    const logged = [0, 1, 2, 3, 4, 5, 6].map((k) => diary[addDays(date, -k)] || []).filter((x) => x.length);
+    const logged = [0, 1, 2, 3, 4, 5, 6].map((k) => diary[addDays(date, -k)] || []).filter((x) => x.some((e) => e.meal !== 'supp'));
     days = logged.length;
     list = logged.flat();
   }
@@ -360,11 +369,17 @@ function searchFoods(q) {
   return found.sort((a, b) => a[0] - b[0]).map((x) => x[1]);
 }
 
+// Shows for a moment that a + button did its work
+function flash(button) {
+  button.classList.add('done');
+  setTimeout(() => button.classList.remove('done'), 900);
+}
+
 function showAdd() {
   screen.innerHTML = `${topBar(mealSelect())}
     <div class="pad"><label class="search">${icon('search')}<input id="q" type="search" placeholder="${t('search')}" aria-label="${t('search')}" value="${safe(addState.q)}" autocomplete="off"></label>
     <div class="tiles"><button id="scan">${icon('scan')}${t('scan')}</button><button id="voice">${icon('mic')}${t('voice')}</button><button id="own">${icon('pencil')}${t('own')}</button></div></div>
-    <div class="chips scroll">${chips('cat', [['history', t('history')], ['favorites', t('favorites')], ['mine', t('mine')], ...Object.keys(CATEGORIES).map((c) => [c, CATEGORIES[c][lang]])], addState.cat)}</div>
+    <div class="chips scroll">${chips('cat', [['history', t('history')], ['meals', t('meals')], ['favorites', t('favorites')], ['mine', t('mine')], ...Object.keys(CATEGORIES).map((c) => [c, CATEGORIES[c][lang]])], addState.cat)}</div>
     <div id="results"></div>`;
   const results = $('#results');
 
@@ -379,13 +394,18 @@ function showAdd() {
   function list() {
     const q = addState.q.trim();
     const past = pastFoods();
-    let html = '', logged = [];
+    let html = '', logged = [], meals = [];
     if (q) {
       const wanted = words(q).filter((w) => w !== ',');
       logged = past.filter((e) => wanted.every((w) => words(e.he + ' ' + e.en).join(' ').includes(w))).slice(0, 5);
       const found = searchFoods(q).slice(0, 60);
-      html = (logged.length ? `<section class="card"><h2>${t('historyTitle')}</h2>${logged.map(historyRow).join('')}</section>` : '')
-        + (found.length ? `<section class="card">${found.map(foodRow).join('')}</section>` : logged.length ? '' : `<p class="muted center">${t('nothing')}</p>`);
+      meals = myMeals.filter((m) => wanted.every((w) => words(m.name).join(' ').includes(w)));
+      html = (meals.length ? `<section class="card"><h2>${t('meals')}</h2>${meals.map(mealRow).join('')}</section>` : '')
+        + (logged.length ? `<section class="card"><h2>${t('historyTitle')}</h2>${logged.map(historyRow).join('')}</section>` : '')
+        + (found.length ? `<section class="card">${found.map(foodRow).join('')}</section>` : logged.length || meals.length ? '' : `<p class="muted center">${t('nothing')}</p>`);
+    } else if (addState.cat === 'meals') {
+      meals = myMeals;
+      html = meals.length ? `<section class="card">${meals.map(mealRow).join('')}</section>` : `<p class="muted center">${t('mealsEmpty')}</p>`;
     } else if (addState.cat === 'history') {
       logged = past.slice(0, 40);
       html = logged.length ? `<section class="card"><h2>${t('historyTitle')}</h2>${logged.map(historyRow).join('')}</section>` : `<p class="muted center">${t('historyEmpty')}</p>`;
@@ -399,9 +419,10 @@ function showAdd() {
     on('#results [data-quick]', (b) => {
       const e = logged[b.dataset.quick];
       addEntries([{ ...e, meal: addState.meal }]);
-      b.classList.add('done');
-      setTimeout(() => b.classList.remove('done'), 900);
+      flash(b);
     });
+    on('#results [data-editmeal]', (b) => go('meal', { edit: meals[b.dataset.editmeal] }));
+    on('#results [data-addmeal]', (b) => { addMeal(meals[b.dataset.addmeal], addState.meal); flash(b); });
   }
   $('#q').oninput = () => { addState.q = $('#q').value; list(); };
   $('#meal').onchange = () => { addState.meal = $('#meal').value; };
@@ -598,7 +619,7 @@ function listen(onText, onEnd) {
     clearTimeout(quiet);
     quiet = setTimeout(stop, 2500);
   };
-  recognition.onerror = (event) => { problem = ['no-speech', 'aborted'].includes(event.error) ? '' : 'blocked'; };
+  recognition.onerror = (event) => { problem = ['no-speech', 'aborted'].includes(event.error) ? '' : event.error === 'network' ? 'network' : 'blocked'; };
   recognition.onend = finish;
   try { recognition.start(); } catch (error) { problem = 'blocked'; finish(); return null; }
   return stop;
@@ -630,7 +651,7 @@ function showVoice() {
       $('#mic').classList.remove('live');
       $('#micText').textContent = t('tapToTalk');
       if (text) { s.text = text; recognize(); return; }
-      if (problem) recordingBlocked = true;
+      if (problem === 'blocked') recordingBlocked = true;
       message(t(problem ? 'voiceBlocked' : 'notHeard'));
     });
   });
@@ -938,7 +959,7 @@ function showProfile() {
     <div id="targets"></div>
     <section class="card"><button class="item" id="toReminders"><span><b>${t('reminders')}</b><small>${t('remindersNote')}</small></span>${icon('next')}</button>
       <button class="item" id="toMine"><span><b>${t('mine')}</b><small>${myFoods.length}</small></span>${icon('next')}</button></section>
-    <section class="card"><h2>${t('backup')}</h2><p class="muted">${t('backupNote')}</p><div class="fields"><button class="secondary" id="export">${t('exportIt')}</button><label class="secondary file">${t('importIt')}<input id="import" type="file" accept="application/json,.json"></label></div></section>
+    <section class="card"><h2>${t('backup')}</h2><p class="muted">${t('backupNote')}${load('backupDay', null) ? `. ${t('lastBackup')}: ${dayName(load('backupDay', null))}` : ''}</p><div class="fields"><button class="secondary" id="export">${t('exportIt')}</button><label class="secondary file">${t('importIt')}<input id="import" type="file" accept="application/json,.json"></label></div></section>
     <section class="card"><h2>${t('language')}</h2><div class="chips">${chips('lang', [[0, 'עברית'], [1, 'English']], lang)}</div></section>`;
 
   function showTargets() {
@@ -967,17 +988,31 @@ function showProfile() {
 }
 
 // ---------- Backup ----------
+// Once a month the diary offers to save a backup
+function backupDue() {
+  const first = Object.keys(diary).filter((day) => diary[day].length).sort()[0];
+  if (!first) return false;
+  return daysBetween(load('backupDay', first), today()) >= 30 && daysBetween(load('backupLater', '2000-01-01'), today()) >= 7;
+}
+function backupBanner() {
+  if (!backupDue()) return '';
+  return `<div class="note bell" id="backupNote">${icon('alert')}<div><b>${t('backupDue')}</b><p>${t('backupWhy')}</p>
+    <div class="fields"><button class="primary" id="backupNow">${t('exportIt')}</button><button class="secondary" id="backupLater">${t('later')}</button></div></div></div>`;
+}
+function backupSaved() { store('backupDay', today()); render(); }
+
 async function exportBackup() {
-  const data = JSON.stringify({ app: 'nutrition', version: 2, date: today(), diary, myFoods, favorites, profile, weights, rules, remindHour, lang });
+  const data = JSON.stringify({ app: 'nutrition', version: 3, date: today(), diary, myFoods, favorites, profile, weights, rules, remindHour, lang, myMeals, supplements });
   const file = new File([data], `nutrition-${today()}.json`, { type: 'application/json' });
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
-    try { await navigator.share({ files: [file] }); return; } catch (error) { if (error.name === 'AbortError') return; }
+    try { await navigator.share({ files: [file] }); backupSaved(); return; } catch (error) { if (error.name === 'AbortError') return; }
   }
   const link = document.createElement('a');
   link.href = URL.createObjectURL(file);
   link.download = file.name;
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+  backupSaved();
 }
 
 // Keeps only what this app knows, so a broken file cannot break the app
@@ -992,15 +1027,22 @@ function cleanBackup(raw) {
     for (const key in NUTRIENTS) { const v = number((n || {})[key]); if (v !== undefined) clean[key] = v; }
     return clean;
   };
-  const result = { diary: {}, myFoods: [], favorites: array(raw.favorites).map(text), profile: {}, weights: {}, rules: [] };
+  const goodEntry = (e) => e && number(e.grams) > 0 && number(e.amount) > 0;
+  const cleanEntry = (e) => {
+    const entry = { he: text(e.he), en: text(e.en), grams: number(e.grams), amount: number(e.amount), unit: [text(array(e.unit)[0]), text(array(e.unit)[1])] };
+    if (e.id) entry.id = text(e.id);
+    if (e.n) entry.n = values(e.n);
+    return entry;
+  };
+  const result = { diary: {}, myFoods: [], favorites: array(raw.favorites).map(text), profile: {}, weights: {}, rules: [], myMeals: [], supplements: [] };
   for (const day of Object.keys(raw.diary || {}).filter(isDay)) {
-    result.diary[day] = array(raw.diary[day]).filter((e) => e && number(e.grams) > 0 && number(e.amount) > 0 && MEALS.includes(e.meal)).map((e) => {
-      const entry = { he: text(e.he), en: text(e.en), grams: number(e.grams), amount: number(e.amount), unit: [text(array(e.unit)[0]), text(array(e.unit)[1])], meal: e.meal };
-      if (e.id) entry.id = text(e.id);
-      if (e.n) entry.n = values(e.n);
-      return entry;
-    });
+    result.diary[day] = array(raw.diary[day]).filter((e) => goodEntry(e) && SECTIONS.includes(e.meal)).map((e) => ({ ...cleanEntry(e), meal: e.meal }));
   }
+  result.myMeals = array(raw.myMeals).filter((m) => m && m.id && m.name).map((m) => ({ id: text(m.id), name: text(m.name), items: array(m.items).filter(goodEntry).map(cleanEntry) })).filter((m) => m.items.length);
+  result.supplements = array(raw.supplements).filter((s) => s && s.id && Object.keys(values(s.n)).length).map((s) => ({
+    id: text(s.id), name: text(s.name), unit: [text(array(s.unit)[0]), text(array(s.unit)[1])], n: values(s.n), iu: array(s.iu).filter((key) => Object.hasOwn(IU, key))
+  }));
+  result.backupDay = isDay(raw.date) ? raw.date : today();
   result.myFoods = array(raw.myFoods).filter((f) => f && f.id && (f.he || f.en)).map((f) => ({
     id: text(f.id), he: text(f.he || f.en), en: text(f.en || f.he), n: values(f.n),
     units: array(f.units).filter((u) => u && number(u.g) > 0).map((u) => ({ he: text(u.he), en: text(u.en), g: number(u.g) }))
@@ -1020,13 +1062,16 @@ async function importBackup(file) {
   try { data = cleanBackup(JSON.parse(await file.text())); } catch (error) { /* not a JSON file */ }
   if (!data) { toast(t('importBad')); return; }
   if (!confirm(t('importAsk'))) return;
-  ({ diary, myFoods, favorites, weights, rules, remindHour } = data);
+  ({ diary, myFoods, favorites, weights, rules, remindHour, myMeals, supplements } = data);
   profile = { ...DEFAULT_PROFILE, ...data.profile };
   store('profile', profile);
   store('favorites', favorites);
   store('weights', weights);
   store('rules', rules);
   store('remindHour', remindHour);
+  store('myMeals', myMeals);
+  store('supplements', supplements);
+  store('backupDay', data.backupDay);
   saveFoods();
   saveDiary();
   render();
@@ -1040,7 +1085,8 @@ favorites = favorites.map((id) => (id === 't944' ? 't943' : id));   // this vers
 
 const SCREENS = {
   diary: showDiary, nutrients: showNutrients, ideas: showIdeas, add: showAdd, food: showFood, voice: showVoice, own: showOwnFood,
-  myFoods: showMyFoods, scan: showScanner, weight: showWeight, profile: showProfile, reminders: showReminders
+  myFoods: showMyFoods, scan: showScanner, weight: showWeight, profile: showProfile, reminders: showReminders,
+  meal: showMeal, supplements: showSupplements, supplement: showSupplement
 };
 
 // After midnight the open app moves to the new day

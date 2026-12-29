@@ -61,7 +61,17 @@ const TEXT = {
   longLow: ['צריכה נמוכה לאורך זמן', 'Low for a long time'], longLowNote: ['ממוצע של {x} ימים מלאים ב-4 השבועות האחרונים', 'Average of {x} full days in the last 4 weeks'],
   yourAverage: ['הממוצע שלך ביום:', 'Your daily average:'], needAverage: ['הצורך הממוצע:', 'average need:'], canCause: ['מחסור ממושך יכול לגרום ל:', 'A long deficiency can cause'],
   sunNote: ['הגוף מייצר אותו גם מהשמש, וזה לא נספר ביומן.', 'The body also makes it from sunlight, which the diary does not count.'],
-  longLowTest: ['זו צריכה נמוכה לפי היומן, לא אבחנה. תוספי תזונה לא נספרים. אפשר לברר עם רופא בבדיקת דם', 'This is low intake in the diary, not a diagnosis. Supplements are not counted. A doctor can check it with a blood test'],
+  longLowTest: ['זו צריכה נמוכה לפי היומן, לא אבחנה. תוספים נספרים רק אם נרשמו ביומן. אפשר לברר עם רופא בבדיקת דם', 'This is low intake in the diary, not a diagnosis. Supplements count only if they are logged in the diary. A doctor can check it with a blood test'],
+  meals: ['ארוחות שמורות', 'Saved meals'], saveMeal: ['שמירה כארוחה', 'Save as a meal'], newMeal: ['ארוחה חדשה', 'New saved meal'], editMeal: ['עריכת ארוחה', 'Edit meal'], mealName: ['שם הארוחה', 'Meal name'],
+  mealExample: ['למשל: ארוחת הבוקר שלי', 'For example: my breakfast'], needMealName: ['צריך שם לארוחה', 'The meal needs a name'], mealExists: ['כבר יש ארוחה בשם הזה. להחליף אותה?', 'There is already a meal with this name. Replace it?'],
+  mealsEmpty: ['אין עדיין ארוחות שמורות. ביומן, מתחת לארוחה עם שני מאכלים או יותר, יש כפתור "שמירה כארוחה"', 'No saved meals yet. In the diary, a meal with two or more foods has a "Save as a meal" button'],
+  addMeal: ['הוספת כל הארוחה', 'Add the whole meal'], mealFoods: ['המאכלים בארוחה', 'Foods in this meal'],
+  supp: ['תוספי תזונה', 'Supplements'], newSupp: ['תוסף חדש', 'New supplement'], editSupp: ['עריכת תוסף', 'Edit supplement'], suppAdd: ['הוספת תוסף', 'Add a supplement'],
+  suppEmpty: ['כאן מוסיפים תוסף פעם אחת, ואחר כך רושמים אותו בלחיצה', 'Add a supplement here once, then log it with one tap'], suppPowder: ['אבקת חלבון נמצאת ברשימת המזונות, עם יחידה של סקופ', 'Protein powder is in the food list, with a scoop as its unit'],
+  suppName: ['שם (לא חובה)', 'Name (optional)'], suppForm: ['צורה', 'Form'], suppInside: ['מה יש בו?', 'What is in it?'], suppOne: ['הכמות ביחידה אחת, לפי התווית', 'The amount in one unit, from the label'],
+  suppPure: ['במגנזיום, סידן, ברזל ואבץ: הכמות של המינרל עצמו, לא של כל התרכובת', 'For magnesium, calcium, iron and zinc: the amount of the mineral itself, not of the whole compound'],
+  needDose: ['צריך לבחור לפחות ויטמין או מינרל אחד ולרשום כמות', 'Choose at least one vitamin or mineral and enter its amount'], emptySupp: ['לא נרשמו תוספים', 'No supplements logged'],
+  backupDue: ['לא נשמר גיבוי כבר חודש', 'No backup for a month'], backupWhy: ['היומן שמור רק בטלפון הזה. אם האפליקציה תימחק, הוא יימחק איתה', 'Your diary is only on this phone. If the app is deleted, the diary is deleted with it'], later: ['בעוד שבוע', 'In a week'], lastBackup: ['הגיבוי האחרון', 'Last backup'],
   pickGrams: ['או בחירת משקל מרשימה', 'Or pick a weight from a list'], choose: ['בחירה', 'Choose'],
   pushAgain: ['אחרי שינוי של השעה צריך להעתיק שוב ולעדכן את הסוד', 'After changing the time, copy again and update the secret'], pushPrivate: ['הקוד פרטי. אין לשתף אותו', 'The code is private. Do not share it'], pushTest: ['התראת בדיקה', 'Test notification']
 };
@@ -87,6 +97,7 @@ const GROUPS = {
   minerals: ['calcium', 'iron', 'magnesium', 'phosphorus', 'potassium', 'zinc', 'copper', 'selenium', 'sodium']
 };
 const MEALS = ['breakfast', 'lunch', 'dinner', 'snack'];
+const SECTIONS = [...MEALS, 'supp'];      // the parts of the diary. 'supp' = supplements
 
 // Cooking methods
 const PREPS = {

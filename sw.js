@@ -1,5 +1,6 @@
-// Runs in the background on the phone. When GitHub sends the daily signal,
-// it checks today's numbers (saved on the phone by reminders.js) and shows a notification.
+// Runs in the background on the phone.
+// 1. When GitHub sends the daily signal, it checks today's numbers (saved on the phone by reminders.js) and shows a notification.
+// 2. It keeps the files of the app on the phone, so the app also opens without internet.
 
 const WORDS = {
   title: ['תזכורת תזונה', 'Nutrition reminder'], none: ['עדיין לא נרשם אוכל היום', 'No food was logged today'],
@@ -31,8 +32,40 @@ async function remind() {
   return self.registration.showNotification(WORDS.title[lang], { body, icon: 'icon-192.png', tag: 'reminder', lang: lang ? 'en' : 'he', dir: lang ? 'ltr' : 'rtl' });
 }
 
-self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
+// ---------- Works without internet: the files of the app are kept on the phone ----------
+// VERSION is the same number as ?v= in index.html. Change both when one of the files changes
+const VERSION = 3;
+const FILES = ['./', ...['style.css', 'manifest.json', 'recommendations.js', 'foods.js', 'text.js', 'voice.js', 'health.js', 'meals.js', 'supplements.js', 'reminders.js', 'app.js'].map((file) => `${file}?v=${VERSION}`),
+  'zxing.min.js', 'fonts/rubik-hebrew-wght-normal.woff2', 'fonts/rubik-latin-wght-normal.woff2', 'icon-180.png', 'icon-192.png'];
+const CACHE = 'app-' + VERSION;
+
+async function saveFiles() {
+  const cache = await caches.open(CACHE);
+  await cache.addAll(FILES.map((file) => new Request(file, { cache: 'reload' })));
+  // The page and the files must be of the same version. If not, the phone tries again next time
+  const page = await (await cache.match('./')).text();
+  if (!page.includes(`app.js?v=${VERSION}"`)) { await caches.delete(CACHE); throw new Error('The page is of another version'); }
+}
+async function removeOldFiles() {
+  for (const name of await caches.keys()) if (name.startsWith('app-') && name !== CACHE) await caches.delete(name);
+}
+async function answer(request) {
+  const cache = await caches.open(CACHE);
+  if (request.mode !== 'navigate') return (await cache.match(request)) || fetch(request);
+  // The page itself: the newest one from the internet, or the saved one if there is no connection or it is slow
+  const saved = await cache.match('./');
+  if (!saved) return fetch(request);
+  const tooSlow = new Promise((done) => setTimeout(done, 4000, null));
+  const reply = await Promise.race([fetch(request).catch(() => null), tooSlow]);
+  return reply && reply.ok ? reply : saved;
+}
+
+self.addEventListener('install', (event) => { self.skipWaiting(); event.waitUntil(saveFiles()); });
+self.addEventListener('activate', (event) => event.waitUntil(removeOldFiles().then(() => self.clients.claim())));
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  if (request.method === 'GET' && new URL(request.url).origin === self.location.origin) event.respondWith(answer(request));
+});
 self.addEventListener('push', (event) => event.waitUntil(remind()));
 self.addEventListener('message', (event) => { if (event.data === 'test') event.waitUntil(remind()); });
 self.addEventListener('notificationclick', (event) => {

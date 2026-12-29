@@ -219,6 +219,18 @@ button.gname span { text-decoration: underline; text-decoration-color: var(--lin
 .steps { padding: 0; margin: 14px 0; list-style: none; display: grid; gap: 12px; }
 .steps li { display: grid; gap: 8px; }
 
+/* Saved meals and supplements */
+.part input { width: 84px; flex: none; text-align: center; }
+.part > span { flex: 1; min-width: 0; }
+.count { display: flex; align-items: center; gap: 4px; flex: none; }
+.count b { min-width: 26px; text-align: center; font-size: 18px; font-weight: 600; }
+.center.day2 { padding: 0 0 12px; }
+.wide { width: 100%; }
+.dose { margin-top: 10px; }
+.dose label { flex: 1; }
+.dose input { width: 110px; flex: none; }
+.dose select, .dose .muted { width: 76px; min-width: 0; flex: none; }
+
 /* Bottom tabs */
 #tabs { position: fixed; z-index: 10; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 560px; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; background: var(--card); border-top: 1px solid var(--line); padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); }
 #tabs button { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 48px; justify-content: center; font-size: 12px; font-weight: 500; color: var(--muted); }

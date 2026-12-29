@@ -71,18 +71,19 @@ const UNIT_WORDS = wordMap([
   ['unit', 'יחידה יחידות יחידת unit units piece pieces חתיכה חתיכות'], ['tub', 'גביע גביעים tub'],
   ['can', 'קופסה קופסא קופסת קופסאות פחית פחיות can cans tin'], ['handful', 'חופן handful'],
   ['clove', 'שן שיני שיניים clove cloves'], ['leaf', 'עלה עלי עלים leaf leaves'], ['wedge', 'פלח פלחי פלחים wedge wedges'],
-  ['serving', 'מנה מנות מנת serving servings portion'], ['cube', 'קוביה קוביות קוביית cube cubes'], ['stalk', 'גבעול גבעולי stalk stalks']
+  ['serving', 'מנה מנות מנת serving servings portion'], ['cube', 'קוביה קוביות קוביית cube cubes'], ['stalk', 'גבעול גבעולי stalk stalks'],
+  ['scoop', 'סקופ סקופים scoop scoops']
 ]);
 // The unit names in foods.js that fit each spoken unit, best first
 const UNIT_NAMES = {
   tablespoon: ['כף'], teaspoon: ['כפית'], cup: ['כוס', 'כוס קוביות', 'כוס פרוסות', 'כוס קצוץ', 'כוס מעוך'],
   slice: ['פרוסה', 'פרוסה בינונית', 'פרוסה דקה', 'פרוסה עבה'], tub: ['גביע', 'קופסה', 'גביע קטן', 'אריזה אישית'],
   can: ['פחית', 'קופסה'], handful: ['חופן'], clove: ['שן'], leaf: ['עלה'], wedge: ['פלח'],
-  serving: ['מנה', 'מנה בינונית'], cube: ['ריבוע/ קוביה'], stalk: ['גבעול'],
-  unit: ['יחידה בינונית', 'יחידה', 'פיתה', 'לחמניה', 'פילה בינוני', 'בינוני ללא עצם', 'עיגול/כדור', 'קלח', 'פרוסה', 'פרוסה בינונית', 'יחידה קטנה', 'יחידה גדולה'],
-  'small unit': ['יחידה קטנה', 'פילה קטן', 'קטן ללא עצם', 'מנה קטנה', 'יחידה קטנה מאד'],
-  'medium unit': ['יחידה בינונית', 'פילה בינוני', 'בינוני ללא עצם', 'יחידה', 'מנה בינונית'],
-  'large unit': ['יחידה גדולה', 'פילה גדול', 'גדול ללא עצם', 'מנה גדולה', 'יחידה גדולה מאד'],
+  serving: ['מנה', 'מנה בינונית'], cube: ['ריבוע/ קוביה'], stalk: ['גבעול'], scoop: ['סקופ'],
+  unit: ['יחידה בינונית', 'יחידה', 'פיתה', 'לחמניה', 'פילה בינוני', 'בינוני ללא עצם', 'עיגול/כדור', 'קלח', 'קציצה בינונית', 'פרוסה', 'פרוסה בינונית', 'יחידה קטנה', 'יחידה גדולה'],
+  'small unit': ['יחידה קטנה', 'פילה קטן', 'קטן ללא עצם', 'קציצה קטנה', 'מנה קטנה', 'יחידה קטנה מאד'],
+  'medium unit': ['יחידה בינונית', 'פילה בינוני', 'בינוני ללא עצם', 'קציצה בינונית', 'יחידה', 'מנה בינונית'],
+  'large unit': ['יחידה גדולה', 'פילה גדול', 'גדול ללא עצם', 'קציצה גדולה', 'מנה גדולה', 'יחידה גדולה מאד'],
   'small slice': ['פרוסה דקה', 'פרוסה'], 'medium slice': ['פרוסה בינונית', 'פרוסה'], 'large slice': ['פרוסה עבה', 'פרוסה'],
   'small serving': ['מנה קטנה', 'מנה'], 'medium serving': ['מנה בינונית', 'מנה'], 'large serving': ['מנה גדולה', 'מנה'],
   'small tub': ['גביע קטן', 'גביע']
@@ -114,12 +115,13 @@ for (const [preps, list] of [
 const AND_WORDS = wordMap([[true, ', ו עם וגם גם ועוד ואז and with plus also then']]);
 const SKIP_WORDS = wordMap([[true, 'של אכלתי שתיתי אני היה לי היום את על בערך עוד לארוחת בוקר צהריים ערב חתוך חתוכה חתוכים חתוכות קצוץ קצוצה טעים chopped diced sliced of the i ate had some about for breakfast lunch dinner']]);
 const NOT_WORDS = wordMap([[true, 'לא not']]);
-const WITHOUT_WORDS = wordMap([[true, 'בלי ללא without']]);
+const WITHOUT_WORDS = wordMap([[true, 'בלי ללא without no']]);
+const STEAK_WORDS = ['סטייק', 'steak'].map(plain);
 
 // Short everyday names. Value: food id, or food id:cooking method
 const SHORT_NAMES = {
   'חביתה': 't1561:fried', 'ביצת עין': 't1561:fried', 'ביצייה': 't1561:fried', 'חלבון': 't1574', 'עוף': 't8803', 'חזה': 't8803', 'פרגית': 't883',
-  'כנפיים': 't897', 'שניצל': 't9755:breaded', 'הודו': 't946', 'סטייק': 't612', 'בקר': 't612', 'בשר': 't612', 'בשר טחון': 't655', 'גולש': 't634',
+  'כנפיים': 't897', 'שניצל': 't9755:breaded', 'הודו': 't946', 'סטייק': 't612', 'בקר': 't612', 'בשר': 't612', 'בשר טחון': 't655', 'בקר טחון': 't655', 'גולש': 't634',
   'תפוד': 't3449', 'תפוא': 't3449', 'צ\'יפס': 't3449:fried', 'תפוח': 't3201', 'תפוח ירוק': 't3201', 'תפוח אדום': 't3201', 'שרי': 't3663c', 'פלפל': 't3839', 'גמבה': 't3839', 'כרוב': 't3767', 'חמוצים': 't3793:pickled',
   'אפונה': 't3833', 'שעועית': 't1607', 'זיתים': 't4279', 'אורז': 't2730', 'ספגטי': 't8823', 'מקרוני': 't8823', 'פנה': 't8823', 'אטריות': 't8823',
   'קוואקר': 't8199', 'דייסה': 't8199:boiled', 'לחם': 't2062', 'לחם מלא': 't8348', 'פריכיות': 't2566', 'פריכית': 't2566', 'טורטיה': 't9729',
@@ -127,8 +129,8 @@ const SHORT_NAMES = {
   'מוצרלה': 't8607', 'לאבנה': 't8519', 'יוגורט': 't62', 'יוגורט יווני': 'u1256', 'שמנת': 't285', 'שמנת חמוצה': 't285', 'גבינת שמנת': 't554', 'שמנת מתוקה': 't269', 'גבינה': 't532',
   'שמן': 't4443', 'טחינה': 't1898', 'חומוס': 't1646', 'גרגירי חומוס': 't1655', 'סלט חומוס': 't1646', 'אגוזים': 't1854', 'קשיו': 't1828', 'לוז': 't1834', 'פקאנים': 't1845',
   'גרעינים': 't1873', 'גרעינים שחורים': 't1873', 'גרעינים לבנים': 't1869', 'צ\'יה': 't9440', 'פשתן': 't1899', 'תמר': 't8213', 'מג\'הול': 't8213', 'חמוציות': 't3170',
-  'שוקולד': 't4644', 'שוקולד מריר': 't8810', 'סוכר': 't4500', 'מייפל': 't4528', 'קקאו': 't245', 'קפה': 't4806', 'תה': 't4838', 'מיץ תפוזים': 't3148',
-  'קולה זירו': 't4844', 'זירו': 't4844', 'קולה': 't4843', 'אבקת חלבון': 't258', 'קמח': 't1910', 'קמח חיטה': 't1910', 'קמח כוסמין': 't8819', 'טופו': 't10141', 'קוקוס': 't1832',
+  'שוקולד': 't4644', 'שוקולד מריר': 't8810', 'סוכר': 't4500', 'מייפל': 't4528', 'קקאו': 't245', 'קפה': 't4806', 'קפה שחור': 't4806', 'תה': 't4838', 'מיץ תפוזים': 't3148',
+  'קולה זירו': 't4844', 'קולה בלי סוכר': 't4844', 'קולה ללא סוכר': 't4844', 'זירו': 't4844', 'קולה': 't4843', 'אבקת חלבון': 't258', 'קמח': 't1910', 'קמח חיטה': 't1910', 'קמח כוסמין': 't8819', 'טופו': 't10141', 'קוקוס': 't1832',
   'green apple': 't3201', 'red apple': 't3201', 'omelette': 't1561:fried', 'omelet': 't1561:fried', 'chicken': 't8803', 'schnitzel': 't9755:breaded', 'turkey': 't946', 'steak': 't612', 'beef': 't612',
   'ground beef': 't655', 'ribeye': 't600', 'rib eye': 't600', 'entrecote': 't600', 'fries': 't3449:fried', 'french fries': 't3449:fried', 'pepper': 't3839', 'cabbage': 't3767',
   'peas': 't3833', 'beans': 't1607', 'olives': 't4279', 'rice': 't2730', 'spaghetti': 't8823', 'noodles': 't8823', 'oats': 't8199', 'oatmeal': 't8199:boiled', 'bread': 't2062',
@@ -252,7 +254,11 @@ function readWords(list, names) {
     if (Object.hasOwn(AND_WORDS, word)) { parts.push({ type: 'and' }); i++; continue; }
     const next = list[i + 1] || '';
     if (Object.hasOwn(NOT_WORDS, word) && known(PREP_WORDS, next)) { parts.push({ type: 'prep', preps: ['raw', 'dry'] }); i += 2; continue; }
-    if (Object.hasOwn(WITHOUT_WORDS, word) && next === plain('שמן')) { parts.push({ type: 'prep', preps: ['dryfried', 'baked'], noOil: true }); i += 2; continue; }
+    if (Object.hasOwn(WITHOUT_WORDS, word) && [plain('שמן'), 'oil'].includes(next)) { parts.push({ type: 'prep', preps: ['dryfried', 'baked'], noOil: true }); i += 2; continue; }
+    if (known(WITHOUT_WORDS, word)) {                                    // "קפה בלי סוכר": the sugar was not eaten
+      const notEaten = findFood(list, i + 1, names);
+      if (notEaten) { i += 1 + notEaten.size; continue; }
+    }
     if (word === plain('במים') || word === plain('בשמן')) { parts.push({ type: 'prep', preps: PREP_WORDS[word] }); i++; continue; }
     const food = findFood(list, i, names);
     const isTool = known(UNIT_WORDS, word) || known(PREP_WORDS, word) || known(SIZE_WORDS, word);
@@ -296,7 +302,10 @@ function splitPoint(gap, hasNumber, amountsComeAfter, hebrew) {
 
 // Returns { items: [{ matches, number, unit, size, preps, noOil }], unknown: [words] }
 function understand(text, names) {
-  const parts = readWords(words(text), names);
+  // "סטייק סינטה" and "sirloin steak" are one food: the name of the cut stays
+  const isSteak = (p) => p.type === 'food' && p.matches.every((m) => m.words.length === 1 && STEAK_WORDS.includes(m.words[0]));
+  const isCut = (p) => p && p.type === 'food' && !isSteak(p) && ['meat', 'poultry', 'fish'].includes(p.matches[0].food.cat);
+  const parts = readWords(words(text), names).filter((p, i, all) => !(isSteak(p) && (isCut(all[i - 1]) || isCut(all[i + 1]))));
   const places = parts.map((p, i) => (p.type === 'food' ? i : -1)).filter((i) => i >= 0);
   const unknown = parts.filter((p) => p.type === 'unknown').map((p) => p.word);
   const items = places.map((i) => ({ matches: parts[i].matches, preps: null, number: null, unit: null, size: null }));

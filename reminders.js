@@ -26,7 +26,7 @@ function shareWithReminders() {
   const goal = targets() || {};
   const { sum } = totals(diary[today()] || []);
   const data = {
-    day: today(), lang, any: (diary[today()] || []).length > 0,
+    day: today(), lang, any: (diary[today()] || []).some((e) => e.meal !== 'supp'),
     rules: rules.filter((r) => goal[r.key]).map((r) => ({ name: NUTRIENTS[r.key].slice(0, 2), percent: r.percent, now: Math.floor((sum[r.key] || 0) / goal[r.key] * 100) })),
     low: longLow().map((x) => NUTRIENTS[x.key].slice(0, 2))
   };
@@ -110,4 +110,5 @@ function showReminders() {
   });
 }
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+// sw.js shows the notifications and keeps the app working offline. update() looks for a newer version on every start
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then((worker) => worker.update()).catch(() => {});
